@@ -44,4 +44,8 @@ async function bootstrap() {
   console.log(`🚀 Server running on http://localhost:${process.env.PORT ?? 3000}`);
   console.log(`📚 Swagger docs available at http://localhost:${process.env.PORT ?? 3000}/api`);
 }
-bootstrap();
+
+bootstrap().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

@@ -1,208 +1,105 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Gital BE
 
-<p align="center">
-  <strong>GITAL</strong> - 수강신청 앱 백엔드 API
-</p>
+수강 신청 및 시간표 관리 서비스를 위한 백엔드 API 서버입니다.
+NestJS 프레임워크와 Drizzle ORM을 사용하여 구축되었습니다.
 
-<p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.typescriptlang.org/" target="_blank"><img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white" alt="TypeScript" /></a>
-<a href="https://www.drizzle.dev/" target="_blank"><img src="https://img.shields.io/badge/Drizzle-0F172A?style=flat&logo=drizzle&logoColor=white" alt="Drizzle ORM" /></a>
-<a href="https://www.postgresql.org/" target="_blank"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
-</p>
+## 🛠 Tech Stack
 
-## 프로젝트 소개
+- **Framework**: [NestJS](https://nestjs.com/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **ORM**: [Drizzle ORM](https://orm.drizzle.team/)
+- **Database**: PostgreSQL
+- **Package Manager**: npm
 
-**GITAL**은 NestJS 기반의 수강신청 앱 백엔드 API입니다. 학생들이 강의를 검색하고, 수강신청을 하며, 자신의 시간표를 관리할 수 있는 기능을 제공합니다.
+## 🚀 Features
 
-### 주요 기능
--  **회원가입**: 사용자 계정 생성 및 관리
--  **강의 검색**: 강의명으로 강의 정보 검색
--  **수강신청**: 원하는 강의를 시간표에 추가
--  **내 시간표**: 학기별 수강 강의 목록 조회
+### 사용자 관리 (Users)
 
-### 기술 스택
-- **Backend**: NestJS, TypeScript
-- **Database**: PostgreSQL, Drizzle ORM
-- **Documentation**: Swagger
-- **Validation**: class-validator, class-transformer
+- **회원 가입**: 새로운 사용자를 등록합니다.
+  - `POST /users`
 
-## 시작하기
+### 강의 및 수강 신청 (Courses)
 
-### 사전 요구사항
-- Node.js (v18 이상)
-- PostgreSQL
-- npm 또는 yarn
+- **강의 검색**: 키워드로 강의를 검색합니다.
+  - `GET /courses?keyword=...`
+- **수강 신청**: 특정 학기에 원하는 강의를 신청합니다.
+  - `POST /courses/enroll`
+- **내 시간표 조회**: 특정 학기에 본인이 신청한 강의 목록(시간표)을 조회합니다.
+  - `GET /courses/my?userId=...&semester=...`
 
-### 설치
+## 💾 Database Schema
 
-```bash
-# 패키지 설치
-$ npm install
-```
+주요 데이터 모델은 다음과 같습니다.
 
-### 환경 설정
+- **Users**: 사용자 정보 (`id`, `email`, `name`)
+- **Courses**: 강의 정보 (`code`, `title`, `professor`, `credit` 등)
+- **UserCourses**: 수강 신청 내역 (Users와 Courses의 연결 테이블, `semester`, `grade` 포함)
 
-프로젝트 루트에 `.env` 파일을 생성하고 다음 환경 변수들을 설정하세요:
+## 🏁 Getting Started
 
-```bash
-# 데이터베이스 연결 정보
-DATABASE_URL=postgresql://username:password@localhost:5432/database_name
+### 1. Prerequisites
 
-# 서버 포트 (선택사항, 기본값: 3000)
-PORT=3000
-```
+이 프로젝트를 실행하기 위해서는 다음 소프트웨어가 설치되어 있어야 합니다.
 
-### 데이터베이스 설정
+- Node.js (LTS 권장)
+- PostgreSQL Database
 
-1. PostgreSQL 데이터베이스를 생성합니다.
-2. Drizzle 마이그레이션을 실행합니다:
+### 2. Installation
+
+레포지토리를 클론하고 의존성을 설치합니다.
 
 ```bash
-# 마이그레이션 생성
-$ npm run db:generate
-
-# 마이그레이션 실행
-$ npm run db:migrate
+git clone <repository-url>
+cd gital-be
+npm install
 ```
 
-## 실행
+### 3. Environment Setup
+
+프로젝트 루트에 `.env` 파일을 생성하고 데이터베이스 연결 정보를 설정해야 합니다.
 
 ```bash
-# 개발 모드
-$ npm run start:dev
-
-# 디버그 모드
-$ npm run start:debug
-
-# 프로덕션 모드
-$ npm run build
-$ npm run start:prod
+# .env
+DATABASE_URL="postgres://user:password@localhost:5432/db_name"
 ```
 
-서버가 실행되면 다음 URL에서 접근할 수 있습니다:
+### 4. Database Migration
 
-- **API 서버**: http://localhost:3000
-- **API 문서 (Swagger)**: http://localhost:3000/api
-
-## API 문서
-
-Swagger를 통해 자동으로 생성된 API 문서는 `/api` 경로에서 확인할 수 있습니다.
-
-주요 엔드포인트:
-
-| 메소드 | 경로 | 설명 |
-|--------|------|------|
-| POST | `/users` | 회원가입 |
-| GET | `/courses` | 강의 검색 |
-| GET | `/courses/my` | 내 시간표 조회 |
-| POST | `/courses/enroll` | 수강신청 |
-
-## 테스트
+Drizzle ORM을 사용하여 데이터베이스 스키마를 동기화합니다.
 
 ```bash
-# 단위 테스트 실행
-$ npm run test
+# 마이그레이션 파일 생성
+npm run drizzle:generate
 
-# 테스트 커버리지 확인
-$ npm run test:cov
-
-# E2E 테스트 실행
-$ npm run test:e2e
-
-# 테스트 파일 감시 모드
-$ npm run test:watch
+# 데이터베이스에 스키마 반영 (drizzle-kit push 등을 사용하는 경우)
+# 프로젝트 설정에 따라 명령어가 다를 수 있으니 package.json을 확인하세요.
+npx drizzle-kit push
 ```
 
-## 프로젝트 구조
+_(참고: `package.json`에 별도의 마이그레이션 스크립트가 설정되어 있지 않다면 `npx drizzle-kit` 명령어를 직접 사용하거나 `scripts`에 추가하여 사용하세요.)_
 
-```
-src/
-├── app.controller.ts       # 앱 컨트롤러
-├── app.module.ts          # 앱 모듈
-├── main.ts                # 애플리케이션 진입점
-├── db/
-│   └── schema.ts          # Drizzle 데이터베이스 스키마
-├── drizzle/
-│   └── drizzle.module.ts  # Drizzle 모듈 설정
-├── users/                 # 사용자 관련 모듈
-│   ├── dto/
-│   ├── users.controller.ts
-│   ├── users.module.ts
-│   ├── users.repository.ts
-│   └── users.service.ts
-└── courses/               # 강의 관련 모듈
-    ├── dto/
-    ├── courses.controller.ts
-    ├── courses.module.ts
-    ├── courses.repository.ts
-    └── courses.service.ts
-```
-
-## 데이터베이스 스키마
-
-### users 테이블
-- `id`: 기본 키
-- `email`: 이메일 (고유)
-- `name`: 사용자 이름
-
-### courses 테이블
-- `id`: 기본 키
-- `code`: 강의코드
-- `duplicate_code`: 중복코드
-- `title`: 강의명
-- `professor`: 교수님
-- `credit`: 학점
-
-### user_courses 테이블
-- `id`: 기본 키
-- `user_id`: 사용자 ID (외래 키)
-- `course_id`: 강의 ID (외래 키)
-- `semester`: 학기
-- `grade`: 성적
-
-## 개발
-
-### 코드 스타일
-
-프로젝트에서는 Prettier와 ESLint를 사용하여 코드 스타일을 일관성 있게 유지합니다:
+### 5. Running the App
 
 ```bash
-# 코드 포맷팅
-$ npm run format
+# development
+npm run start
 
-# 코드 린트 및 자동 수정
-$ npm run lint
+# watch mode (개발 모드)
+npm run start:dev
+
+# production mode
+npm run start:prod
 ```
 
-### 유용한 명령어
+## 🧪 Testing
 
 ```bash
-# 빌드
-$ npm run build
+# unit tests
+npm run test
 
-# 특정 파일 변경 감시하며 개발 모드 실행
-$ npm run start:dev -- --watch
+# e2e tests
+npm run test:e2e
 
-# 새로운 모듈 생성 (Nest CLI)
-$ nest generate module modules/module-name
-$ nest generate controller modules/module-name
-$ nest generate service modules/module-name
+# test coverage
+npm run test:cov
 ```
-
-## 라이선스
-
-이 프로젝트는 UNLICENSED 라이선스를 따릅니다.
-
-## 도움말
-
-더 많은 정보가 필요하다면 아래 리소스들을 확인하세요:
-
-- [NestJS 공식 문서](https://docs.nestjs.com/)
-- [Drizzle ORM 문서](https://orm.drizzle.team/)
-- [PostgreSQL 문서](https://www.postgresql.org/docs/)
-
-문제가 있거나 기여하고 싶다면 GitHub Issues를 통해 알려주세요.
