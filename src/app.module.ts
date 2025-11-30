@@ -6,11 +6,7 @@ import { DrizzleModule } from './drizzle/drizzle.module';
 import { UsersModule } from './users/users.module';
 
 @Module({
-  imports: [
-    CoursesModule,
-    DrizzleModule,
-    UsersModule
-  ],
+  imports: [CoursesModule, DrizzleModule, UsersModule],
   controllers: [AppController],
   providers: [AppService],
 })

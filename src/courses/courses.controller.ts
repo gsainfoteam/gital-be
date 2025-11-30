@@ -18,12 +18,12 @@ export class CoursesController {
     return this.coursesService.getMySchedule(query.userId, query.semester);
   }
 
-@Post('enroll')
+  @Post('enroll')
   enroll(@Body() body: CreateEnrollmentDto) {
     return this.coursesService.enroll(
-        body.userId, 
-        body.courseId, 
-        body.semester
+      body.userId,
+      body.courseId,
+      body.semester,
     );
   }
 }
